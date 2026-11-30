@@ -14,7 +14,7 @@ links:
   - GitHub | https://github.com/individual11/headwaiter
 ---
 
-A macOS menu bar app that shows the dev servers running on your Mac, grouped by project. Open one, copy its URL, or stop it along with everything it started. You can do all of that from the keyboard.
+A macOS menu bar app that shows the dev servers running on your Mac, grouped by project. Open one, copy its URL, or stop it along with everything it started.
 
 It reads running processes directly instead of probing ports, so each server shows its project, package and framework. Git worktrees get their own cards, so you can tell apart servers started from different branches.
 

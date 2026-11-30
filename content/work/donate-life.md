@@ -22,7 +22,7 @@ links:
   - registerme.org | https://registerme.org
 ---
 
-A campaign to get younger people onto the organ donor registry. Heartstrings don't work on skeptics, so we gave them Coleman Sweeney, an asshole every day of the year except for the one moment he did something good. The mural made the same point to anyone walking by: even this guy can save a life.
+A campaign to get younger people onto the organ donor registry. Heartstrings don't work on skeptics, so we gave them Coleman Sweeney (played by Thomas Jane), an asshole every day of the year except for the one moment he did something good. The mural made the same point to anyone walking by: even this guy can save a life.
 
 It was seen more than 80 million times in 76 countries, and daily donor registrations went up roughly 700% in the two weeks after launch.
 

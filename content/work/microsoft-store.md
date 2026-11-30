@@ -2,7 +2,7 @@
 title: Microsoft Store
 client: Microsoft
 year: 2009
-role: Creative Director / Technical Lead, The Martin Agency
+role: Technical Lead, The Martin Agency
 summary: Content for a video wall that was, at launch, the highest-resolution screen in the world.
 featured: true
 video: https://vimeo.com/1249202577
