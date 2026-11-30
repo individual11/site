@@ -84,10 +84,9 @@ export default function WorkPage() {
             <p className="w-eyebrow">
               <em>Work</em> · {NAME}
             </p>
-            <h1 id="w-title">Both sides.</h1>
+            <h1 id="w-title">Both sides of the brain.</h1>
             <p className="w-lede">
-              I&apos;ve been a creative technologist, a copywriter and a CTO. The squares are the logic. The dots are
-              the creative. Every project here needed both.
+              I&apos;ve been a developer, a creative technologist, a copywriter, a creative director, and a CTO. I&apos;ve often had to combine complex technical knowledge with conceptual creative thinking. Using both sides of my brain has created some of my favorite work, showcased below. 
             </p>
             <p className="w-hint">› Sweep your cursor across the line between the two 1s.</p>
           </div>
