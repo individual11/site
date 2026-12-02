@@ -9,11 +9,17 @@ import { WORK_MEDIA } from "@/lib/work-media";
 import { EMAIL, NAME } from "@/lib/site";
 import { workDisplay } from "./fonts";
 
+const TITLE = `Work · ${NAME}`;
+const DESCRIPTION = "Selected work: campaigns, installations, platforms and the odd catapult.";
+
+// The share image is ./opengraph-image.tsx. twitter is set here too, or X keeps
+// the home page's title and tagline from app/layout.tsx.
 export const metadata: Metadata = {
-  title: `Work · ${NAME}`,
-  description: "Selected work: campaigns, installations, platforms and the odd catapult.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/work" },
-  openGraph: { title: `Work · ${NAME}`, url: "/work", siteName: "individual11", type: "website" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/work", siteName: "individual11", type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 /** "Cannes Lions 2017: 3 Gold..." -> "Cannes Lions" */
