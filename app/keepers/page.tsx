@@ -77,7 +77,7 @@ const PRO: [string, string][] = [
   ],
   ["Overnight scanning", "Keepers can look for new sets while your iPhone or iPad charges overnight."],
   [
-    "TV view",
+    "Apple TV View",
     "Mirror your iPhone to an Apple TV, and just the two photos fill the screen. Choose together, from the couch.",
   ],
   ["App icons", "Six more icons for your Home Screen."],
@@ -92,7 +92,7 @@ const COMPARE: [string, string, string][] = [
   ["Similar Shots", "Not included", "Included"],
   ["Suggest the Best Shot", "Not included", "Included"],
   ["Overnight scanning", "Not included", "Included"],
-  ["TV view", "Not included", "Included"],
+  ["Apple TV View", "Not included", "Included"],
   ["App icons", "1", "All 7"],
 ];
 
