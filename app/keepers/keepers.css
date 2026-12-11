@@ -60,13 +60,6 @@ body:has(> .kp) {
   border-radius: 22%;
 }
 
-/* A bare recording, for clips. Stills use .kp-device. */
-.kp-shot {
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-}
-
 /* A screenshot inside Apple's device artwork. Nothing is added to it: no border, shadow or tilt. */
 .kp-device {
   width: 100%;
@@ -485,26 +478,68 @@ body:has(> .kp) {
   margin-right: auto;
 }
 
-/* Clips: a still until the visitor's device plays it, with a pause button on top. */
+/* Clips: a recording on the screen of a still iPhone. The bezel is Apple's artwork, laid over the
+   recording; the percentages are where its screen sits (2622 x 1206 at 69, 72 in 2760 x 1350). */
 
 .kp-media {
   position: relative;
 }
 
-.kp-clip-btn {
+.kp-clip {
+  position: relative;
+  width: 100%;
+}
+
+.kp-clip-screen {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  min-width: 44px;
-  min-height: 44px;
+  left: 2.5%;
+  top: 5.3333%;
+  width: 95%;
+  height: 89.3333%;
+  border-radius: 7.0938% / 15.4229%;
+  overflow: hidden;
+  background: #000;
+}
+
+.kp-clip-screen img,
+.kp-clip-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kp-clip-bezel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Below the device, never over it. */
+.kp-clip-btn {
+  display: block;
+  margin: 10px 0 0 auto;
+  min-width: 64px;
+  min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(24, 25, 28, 0.9);
+  background: transparent;
   color: var(--blue);
   font: inherit;
   font-size: 15px;
   cursor: pointer;
+}
+
+/* In the steps it shares the number's row, so the three cards stay level. */
+.kp-step .kp-clip-btn {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
 }
 
 /* Privacy and support */

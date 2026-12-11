@@ -15,6 +15,14 @@ import bestShot from "@/assets/keepers/iphone-best-shot-framed-1600.webp";
 import bestShotSm from "@/assets/keepers/iphone-best-shot-framed-800.webp";
 import ipad from "@/assets/keepers/ipad-compare-framed-1600.webp";
 import ipadSm from "@/assets/keepers/ipad-compare-framed-800.webp";
+import bezel from "@/assets/keepers/iphone-bezel-1600.webp";
+import bezelSm from "@/assets/keepers/iphone-bezel-800.webp";
+import clipCompare from "@/assets/keepers/clip-compare-1520.webp";
+import clipCompareSm from "@/assets/keepers/clip-compare-760.webp";
+import clipZoom from "@/assets/keepers/clip-zoom-1520.webp";
+import clipZoomSm from "@/assets/keepers/clip-zoom-760.webp";
+import clipSimilar from "@/assets/keepers/clip-similar-1520.webp";
+import clipSimilarSm from "@/assets/keepers/clip-similar-760.webp";
 import Clip from "./_clip";
 
 type Entry = { lg: StaticImageData; sm: StaticImageData; alt: string };
@@ -69,15 +77,33 @@ const SHOTS = {
 
 export type ShotName = keyof typeof SHOTS;
 
+type ClipEntry = { src: string; poster: StaticImageData; posterSm: StaticImageData; alt: string };
+
 /**
- * Screen recordings that replace a still once they exist. The stills are framed and the clip player is not
- * yet: before turning one on, the player has to show the recording inside the same still bezel. Put the file in public/keepers/ and set its
- * path here, for example "/keepers/flick.mp4". Record in landscape with the sample photos and the
- * status bar hidden, muted, 5 to 8 seconds, ending where it begins so the loop is clean.
+ * Screen recordings that play in place of a still, on the screen of the same iPhone. The files are in
+ * public/keepers/ (H.264, 1748 x 804, no sound, each ending where it begins so the loop is clean), and
+ * the poster is the recording's first frame, bare: the bezel is laid over it in the page. The iPhone
+ * bezel only fits a 2622 x 1206 recording. Remove an entry to go back to the still.
  */
-const CLIPS: Partial<Record<ShotName, string>> = {
-  // flick: "/keepers/flick.mp4",
-  // zoom: "/keepers/zoom.mp4",
+const CLIPS: Partial<Record<ShotName, ClipEntry>> = {
+  flick: {
+    src: "/keepers/keepers-compare.mp4",
+    poster: clipCompare,
+    posterSm: clipCompareSm,
+    alt: "A screen recording of Keepers on iPhone. A photo of a running dog is dragged across to keep it, another is flicked off the edge, tinted red, and then Undo brings them back.",
+  },
+  zoom: {
+    src: "/keepers/keepers-zoom.mp4",
+    poster: clipZoom,
+    posterSm: clipZoomSm,
+    alt: "A screen recording of two photos of a running dog, side by side. Pinching one zooms both in to the dog’s face, where only one is sharp, then back out.",
+  },
+  similar: {
+    src: "/keepers/keepers-similar.mp4",
+    poster: clipSimilar,
+    posterSm: clipSimilarSm,
+    alt: "A screen recording of Similar Shots on iPhone: sets of nearly identical photos, with the date and number in each. One set is opened to compare, then closed.",
+  },
 };
 
 /**
@@ -88,7 +114,18 @@ export function Shot({ name, sizes, eager = false }: { name: ShotName; sizes: st
   const { lg, sm, alt } = SHOTS[name];
   const clip = CLIPS[name];
   if (clip) {
-    return <Clip src={clip} poster={lg.src} width={lg.width} height={lg.height} alt={alt} />;
+    const pick = ({ src, width, height }: StaticImageData) => ({ src, width, height });
+    return (
+      <Clip
+        src={clip.src}
+        poster={pick(clip.poster)}
+        posterSm={pick(clip.posterSm)}
+        bezel={pick(bezel)}
+        bezelSm={pick(bezelSm)}
+        sizes={sizes}
+        alt={clip.alt}
+      />
+    );
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- see above
