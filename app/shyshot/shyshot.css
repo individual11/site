@@ -1,0 +1,330 @@
+/*
+ * Shyshot page (/shyshot, /shyshot/privacy, /shyshot/support). The look comes from the app: one strong purple,
+ * crop marks around every picture, dashed outlines for what was found, and the capture screen's key bar as the
+ * navigation. System font, light and dark with the system. Everything is scoped under .shy (native CSS nesting)
+ * so the rest of the site is untouched.
+ */
+
+html:has(.shy) {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body:has(> .shy) {
+  background: #f6f3fd;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has(> .shy) {
+    background: #17122b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.shy) {
+    scroll-behavior: auto;
+  }
+  .shy * {
+    transition: none !important;
+  }
+}
+
+.shy {
+  --bg:#F6F3FD;--card:#fff;--ink:#17122B;--soft:#5B5476;--line:#DDD3F7;--accent:#5326E0;--shy:#7C4DFF;--on:#fff;--bar:#17122B;--key:#3A3352;--mono:#17122B;
+  color-scheme:light;
+  min-height:100vh;
+  background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  padding-bottom:104px;
+
+  @media (prefers-color-scheme:dark){
+    --bg:#17122B;--card:#211A3D;--ink:#fff;--soft:#CBB8FF;--line:#3A3063;--accent:#A98BFF;--shy:#A98BFF;--on:#17122B;--bar:#2B2350;--key:#4A4078;--mono:#0F0B1F;
+    color-scheme:dark;
+  }
+
+  p{margin:0 0 1em}
+  code{font:.92em ui-monospace,"SF Mono",Menlo,monospace}
+  .skip{position:absolute;left:16px;top:-80px;z-index:30;background:#fff;color:#3B17B8;font-weight:600;padding:12px 16px;border-radius:10px}
+  .skip:focus{top:16px}
+  .band h1{font-size:clamp(40px,6.4vw,80px);letter-spacing:-.04em;font-weight:800;line-height:1;margin:56px auto 22px;max-width:13ch}
+  .own{padding:0}
+  .passrow{color:var(--soft);line-height:1.4;font-size:14.5px}
+  .passes figure .pill{top:-13px;left:22px}
+  .term .x{--soft:#CBB8FF;--shy:#A98BFF}
+  .review .body{padding:16px 20px;margin:0}
+
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--shy);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;gap:10px;padding:20px 0}
+  header img{width:36px;height:36px;margin:-3px}
+  header b{font-size:18px;letter-spacing:-.01em}
+  .soon{margin-left:auto;font-size:14px;color:var(--soft);border:1px dashed var(--shy);border-radius:8px;padding:6px 12px}
+
+  /* crop-mark frame: the app's selection */
+  .shot{position:relative;margin:0;padding:10px}
+  .shot::before,.shot::after,.shot>.c::before,.shot>.c::after{content:"";position:absolute;width:26px;height:26px;border:3px solid var(--shy);pointer-events:none}
+  .shot::before{top:0;left:0;border-right:0;border-bottom:0}
+  .shot::after{top:0;right:0;border-left:0;border-bottom:0}
+  .shot>.c::before{bottom:0;left:0;border-right:0;border-top:0}
+  .shot>.c::after{bottom:0;right:0;border-left:0;border-top:0}
+  .shot img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+  .pill{position:absolute;z-index:3;background:var(--shy);color:var(--on);font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .pill.tl{top:-13px;left:22px}.pill.br{bottom:-13px;right:22px}
+
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px dashed var(--shy);border-radius:10px;font-weight:600;font-size:15px}
+  .button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .fine{font-size:14px;color:var(--soft);margin:14px 0 0}
+
+  .ba{position:relative;--p:56%}
+  .ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+  .ba .div{position:absolute;top:-6px;bottom:-6px;left:var(--p);width:3px;margin-left:-1.5px;background:var(--shy);z-index:2}
+  .ba .div::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--shy);color:var(--on);font-weight:700;font-size:15px;letter-spacing:2px;padding:6px 9px 8px;border-radius:99px;white-space:nowrap}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
+  .ba:has(input:focus-visible) .div::after{outline:3px solid var(--ink);outline-offset:2px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:600;color:var(--on);background:var(--shy);border-radius:99px;padding:3px 10px;margin-bottom:14px}
+  h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+  .lede{color:var(--soft);max-width:56ch;margin:0 0 32px}
+  .note{font-size:14px;color:var(--soft);margin:16px 0 0}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  kbd{font:600 12.5px -apple-system,system-ui,sans-serif;background:var(--key);color:#fff;border-radius:5px;padding:2px 7px}
+
+  /* found (dashed) and covered: the two states of every private detail */
+  .x{border-radius:4px;outline:1.5px dashed var(--shy);outline-offset:1px;background:color-mix(in srgb,var(--shy) 10%,transparent);white-space:nowrap;transition:color .2s}
+  .cov{color:transparent!important;outline-color:transparent;user-select:none;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--soft) 34%,transparent) 0 7px,color-mix(in srgb,var(--soft) 16%,transparent) 7px 13px,color-mix(in srgb,var(--soft) 44%,transparent) 13px 22px,color-mix(in srgb,var(--soft) 24%,transparent) 22px 30px)}
+
+  /* What it finds: switches drive a live example */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chips span{font:13.5px ui-monospace,"SF Mono",Menlo,monospace;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 8px}
+  .chips span i{font:600 11px -apple-system,system-ui,sans-serif;color:var(--soft);margin-left:8px;text-transform:uppercase;letter-spacing:.05em}
+  .own .f{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--soft)}
+  .own input[type=text]{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:0 12px;font:15px ui-monospace,"SF Mono",Menlo,monospace}
+  .own input[type=text]:focus-visible{outline-offset:0;border-color:var(--shy)}
+
+  .win{background:var(--card);border-radius:8px;box-shadow:0 0 0 1px var(--line);font-size:15px;line-height:1.9;overflow:hidden}
+  .win .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--soft);line-height:1}
+  .win .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+  .win .bar span{margin:0 auto;transform:translateX(-24px)}
+  .win p{margin:0}
+  .face{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#A98BFF,#5326E0);position:relative;overflow:hidden;flex:none;outline:1.5px dashed var(--shy);outline-offset:2px;transition:filter .2s}
+  .face::before{content:"";position:absolute;left:10px;top:6px;width:14px;height:14px;border-radius:50%;background:#E9E0FF}
+  .face::after{content:"";position:absolute;left:4px;top:22px;width:26px;height:22px;border-radius:50%;background:#E9E0FF}
+  .term{background:var(--mono);color:#9BE8B8;font:13.5px/2 ui-monospace,"SF Mono",Menlo,monospace;border-radius:6px;padding:8px 12px;overflow:hidden;white-space:nowrap}
+  .qr{width:52px;height:52px;flex:none;border-radius:4px;outline:1.5px dashed var(--shy);outline-offset:2px;transition:filter .2s;background:
+  conic-gradient(from 90deg at 7px 7px,var(--ink) 25%,transparent 0) 0 0/13px 13px,
+  conic-gradient(from 270deg at 4px 4px,transparent 75%,var(--ink) 0) 3px 5px/9px 11px}
+  /* each switch covers its own kind (same look as .cov) */
+  #shy-lab:has(#k-people:checked) [data-k=people],#shy-lab:has(#k-contact:checked) [data-k=contact],#shy-lab:has(#k-money:checked) [data-k=money],
+  #shy-lab:has(#k-tech:checked) [data-k=tech],#shy-lab:has(#k-links:checked) [data-k=links],#shy-lab:has(#k-own:checked) [data-k=own]{color:transparent;outline-color:transparent;user-select:none;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--soft) 34%,transparent) 0 7px,color-mix(in srgb,var(--soft) 16%,transparent) 7px 13px,color-mix(in srgb,var(--soft) 44%,transparent) 13px 22px,color-mix(in srgb,var(--soft) 24%,transparent) 22px 30px)}
+  #shy-lab:has(#k-people:checked) .face{filter:blur(5px);outline-color:transparent}
+  #shy-lab:has(#k-codes:checked) .qr{filter:blur(6px) contrast(.6);outline-color:transparent}
+
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps li{counter-increment:s}
+  .steps h3{font-size:18px;margin:20px 0 6px;letter-spacing:-.01em}
+  .steps h3::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--key);color:#fff;font-size:14px;margin-right:10px;vertical-align:2px}
+  .steps p{margin:0;color:var(--soft);font-size:15.5px}
+
+  /* review: click words to cover them */
+  .ticks{margin:0 0 20px;padding-left:20px}
+  .ticks li{margin:4px 0}
+  .review .body{font-size:17px;line-height:2.1}
+  .w{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:1px 3px;margin:0 1px;border-radius:4px;cursor:pointer}
+  .w:hover{outline:1.5px dashed var(--shy)}
+  .w.cov{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--soft) 34%,transparent) 0 7px,color-mix(in srgb,var(--soft) 16%,transparent) 7px 13px,color-mix(in srgb,var(--soft) 44%,transparent) 13px 22px,color-mix(in srgb,var(--soft) 24%,transparent) 22px 30px)}
+  .review.peek .cov{color:inherit!important;background:color-mix(in srgb,var(--shy) 14%,transparent);outline:1.5px dashed var(--shy)}
+  .tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);line-height:1.4}
+  .ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);user-select:none;touch-action:none}
+
+  .passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+
+  .priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;list-style:none;margin:0 0 36px;padding:0}
+  .priv li{padding:14px 0;border-top:1px solid var(--line)}
+  .priv b{display:block}
+  .priv span{color:var(--soft);font-size:15.5px}
+  .why{border:1.5px dashed var(--shy);border-radius:14px;padding:28px 32px;max-width:760px}
+  .why h3{margin:0 0 8px;font-size:22px;letter-spacing:-.015em}
+  .why p{margin:0 0 12px}
+
+  /* price: one framed statement, the number is the headline */
+
+  .faq{max-width:760px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:650;padding:14px 0;min-height:44px;list-style-position:outside;margin-left:20px}
+  .faq p{margin:0 0 16px 20px;color:var(--soft)}
+
+  .last{text-align:center;padding:88px 0 40px}
+  .last img{width:96px;height:96px}
+  .last .cta{justify-content:center;margin-top:24px}
+  footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px}
+  footer a{color:var(--soft)}
+
+  .keybar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;background:var(--bar);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(23,18,43,.35);max-width:calc(100vw - 24px)}
+  .keybar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:9px;color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+  .keybar a:hover{background:rgba(255,255,255,.1)}
+  .keybar kbd{background:rgba(255,255,255,.18)}
+
+  @media (max-width:860px){
+  .priv{gap:0}
+  .steps,.passes{grid-template-columns:1fr}
+  .keybar a{padding:0 9px;font-size:13px}.keybar kbd{display:none}
+  }
+
+  /* ---- D: C's purple stage behind A's slider ---- */
+  .band{background:linear-gradient(135deg,#7C4DFF,#5326E0 70%);color:#fff;text-align:center;padding-bottom:300px}
+  @media (prefers-color-scheme:dark){.band{background:radial-gradient(120% 90% at 50% 0,#5326E0,#2A1B6B 55%,#17122B)}}
+  .band header{text-align:left}
+  .band .soon{color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;font-weight:600;padding:6px 14px}
+  .band h1{font-size:clamp(40px,6.4vw,80px);letter-spacing:-.04em;font-weight:800;line-height:1;margin:56px auto 22px;max-width:13ch}
+  .band .sub{color:#F1EBFF;font-size:20px;max-width:44ch;margin:0 auto 30px}
+  .band .cta{justify-content:center}
+  .band .label{border:0;background:rgba(23,18,43,.32);min-height:48px;border-radius:12px}
+  .band .button{background:#fff;color:#3B17B8;min-height:48px;border-radius:12px;font-weight:700}
+  .band .fine{color:#E9E0FF}
+  .band :focus-visible{outline-color:#fff}
+  .proof{max-width:1040px;margin:-260px auto 0;padding:12px}
+  .proof::before,.proof::after{border-color:#fff}
+  .proof .pill.tl{background:#fff;color:#3B17B8}
+  .proof img{border-radius:8px}
+  .proof .ba{border-radius:8px;box-shadow:0 30px 80px rgba(23,18,43,.35)}
+  .proof .ba .after{border-radius:8px}
+
+  /* ---- D: C's tiles, each with A's switch ---- */
+  .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;min-height:200px}
+  .tile.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center;min-height:0}
+  .sw{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:start;cursor:pointer;min-height:44px}
+  .sw h3{margin:0;font-size:18px;letter-spacing:-.01em}
+  .sw small{grid-column:1;font-size:14.5px;color:var(--soft)}
+  .sw input{grid-column:2;grid-row:1/3;appearance:none;width:42px;height:26px;border-radius:99px;background:var(--line);position:relative;margin:2px 0 0;cursor:pointer;transition:background .15s}
+  .sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+  .sw input:checked{background:var(--shy)}
+  .sw input:checked::after{transform:translateX(16px)}
+  .demo{margin-top:auto;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.9}
+  .demo p{margin:0}
+  .demo.row{display:flex;gap:12px;align-items:center}
+  .demo.term{background:var(--mono);margin-top:auto}
+  .tile .own{padding:0}
+
+  /* ---- D: C's Pay once block ---- */
+  .price{background:linear-gradient(135deg,#7C4DFF,#5326E0 70%);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .price h2{margin:0;font-weight:800;letter-spacing:-.03em;font-size:clamp(30px,4vw,48px)}
+  .price .n{font-size:clamp(64px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:10px 0 6px}
+  .price p{margin:0;color:#F1EBFF}
+  .price ul{margin:0 0 22px;padding-left:20px;font-size:17px;line-height:2}
+  .price .label{border:0;background:rgba(23,18,43,.32);border-radius:12px;min-height:48px}
+  .price .fine{color:#E9E0FF;margin-top:12px}
+  #price{border-top:0;padding-top:24px}
+  @media (max-width:860px){
+  .band{padding-bottom:140px}.proof{margin-top:-110px;padding:8px}
+  .bento,.tile.wide,.price{grid-template-columns:1fr}
+  .tile{min-height:0}
+  .price{padding:32px 26px;gap:24px}
+  }
+
+}
+
+/* ---- Additions for the real page ---- */
+.shy {
+  .icon{width:34px;height:34px;flex:none}
+  .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:44px}
+  .soon a{color:inherit;text-decoration:none}
+  .ba picture{display:block}
+  .ba .after img{height:100%}
+  section.first{border-top:0}
+  .lede.tight{margin-bottom:16px}
+  .tile.wide .sw{align-self:start}
+  .tile.wide{grid-template-areas:"sw demo" "own demo"}
+  .tile.wide .sw{grid-area:sw}
+  .tile.wide .own{grid-area:own}
+  .tile.wide .own-demo{grid-area:demo;margin:0;align-self:center}
+  .own .note{margin-top:8px}
+  .textlink{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .copy{display:none}
+  @media (hover:none) and (pointer:coarse){.copy{display:inline-flex}}
+  .last .icon{width:88px;height:88px}
+  .price .cta{justify-content:flex-start}
+  .price .button{background:#fff;color:#3B17B8}
+  .price :focus-visible{outline-color:#fff}
+  footer .tm{flex-basis:100%;font-size:13px}
+  .faq details[open] summary{padding-bottom:6px}
+
+  /* privacy and support */
+  .sub-band{padding-bottom:56px;text-align:left}
+  .sub-band h1{margin:40px 0 12px;max-width:none;font-size:clamp(36px,5vw,60px)}
+  .sub-band .sub{margin:0;max-width:60ch}
+  .prose{max-width:720px;padding:48px 0 24px}
+  .prose h2{font-size:24px;margin:40px 0 10px}
+  .prose h2:first-child{margin-top:0}
+  .prose ul{margin:0 0 1em;padding-left:22px}
+  .prose li{margin:8px 0}
+
+  @media (max-width:860px){
+    .tile.wide{grid-template-areas:"sw" "own" "demo"}
+    .sub-band{padding-bottom:40px}
+  }
+}
+
+.shy .label {
+  line-height: 1.25;
+  padding-block: 10px;
+}
+
+/*
+ * Selected text looks blurred, like a find being covered. ::selection can't take a filter, so the text goes
+ * nearly transparent and a soft shadow in the text colour stands in for it (two layers, sized in em so headlines
+ * blur as much as body text). The text keeps a trace of colour for a browser that ignores text-shadow here. Form fields keep the normal highlight.
+ */
+.shy :not(input, textarea)::selection {
+  color: color-mix(in srgb, var(--ink) 8%, transparent);
+  background: color-mix(in srgb, var(--shy) 16%, transparent);
+  text-shadow: 0 0 0.6em var(--ink), 0 0 0.6em var(--ink);
+}
+
+.shy :is(.band, .price, .keybar) :not(input, textarea)::selection {
+  color: rgba(255, 255, 255, 0.08);
+  background: rgba(23, 18, 43, 0.25);
+  text-shadow: 0 0 0.6em #fff, 0 0 0.6em #fff;
+}
+
+.shy .term ::selection {
+  color: rgba(155, 232, 184, 0.08);
+  text-shadow: 0 0 0.6em #9be8b8, 0 0 0.6em #9be8b8;
+}
+
+/* Selection styles inherit, so fields are reset explicitly. */
+.shy :is(input, textarea)::selection {
+  color: HighlightText;
+  background: Highlight;
+  text-shadow: none;
+}
+
+/* Crop marks around one keyword in a headline: four corners drawn as eight small gradients. */
+.shy .mark {
+  --m: var(--shy);
+  --t: max(2px, 0.07em);
+  --l: 0.26em;
+  display: inline-block;
+  padding: 0.02em 0.16em 0.06em;
+  margin: 0 0.02em;
+  background:
+    linear-gradient(var(--m) 0 0) left top / var(--l) var(--t),
+    linear-gradient(var(--m) 0 0) left top / var(--t) var(--l),
+    linear-gradient(var(--m) 0 0) right top / var(--l) var(--t),
+    linear-gradient(var(--m) 0 0) right top / var(--t) var(--l),
+    linear-gradient(var(--m) 0 0) left bottom / var(--l) var(--t),
+    linear-gradient(var(--m) 0 0) left bottom / var(--t) var(--l),
+    linear-gradient(var(--m) 0 0) right bottom / var(--l) var(--t),
+    linear-gradient(var(--m) 0 0) right bottom / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+
+.shy .price .mark {
+  --m: #fff;
+}
