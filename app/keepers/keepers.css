@@ -1,0 +1,606 @@
+/*
+ * Keepers pages (/keepers). Black like the app, system font, charcoal cards, and the icon's eight colors
+ * stepping down the page as small markers. Dark only, even when the visitor's device is set to light.
+ * Everything is scoped under .kp so the rest of the site is untouched.
+ */
+
+html:has(.kp) {
+  color-scheme: dark;
+  background: #000;
+}
+
+body:has(> .kp) {
+  background: #000;
+}
+
+.kp {
+  --card: #18191c;
+  --soft: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.15);
+  --blue: #8cc8ff;
+  --c: #ffa63c;
+
+  min-height: 100svh;
+  background: #000;
+  color: #fff;
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.kp img,
+.kp video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.kp a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+.kp :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.kp-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.kp-soft {
+  color: var(--soft);
+}
+
+.kp-icon {
+  border-radius: 22%;
+}
+
+/* A bare recording, for clips. Stills use .kp-device. */
+.kp-shot {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* A screenshot inside Apple's device artwork. Nothing is added to it: no border, shadow or tilt. */
+.kp-device {
+  width: 100%;
+}
+
+.kp-card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* Header */
+
+.kp-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.kp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.kp a.kp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.kp-soon-h {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.kp-soon {
+  font-weight: 600;
+}
+
+.kp a.kp-btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+}
+
+.kp a.kp-btn-sm {
+  font-size: 15px;
+  padding: 6px 16px;
+}
+
+/* Sections */
+
+.kp section {
+  padding: 36px 0;
+}
+
+.kp h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.kp h2 {
+  font-size: clamp(27px, 4.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* The marker above each heading takes the next color around the icon. */
+.kp h2::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c);
+  margin: 0 auto 16px;
+}
+
+.kp h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.kp-hero {
+  text-align: center;
+  padding-top: 44px;
+}
+
+.kp-hero .kp-icon {
+  margin: 0 auto 22px;
+}
+
+.kp-sub {
+  font-size: 19px;
+  color: var(--soft);
+  max-width: 30em;
+  margin: 16px auto 0;
+}
+
+.kp-wheel {
+  display: flex;
+  width: 112px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 26px auto;
+}
+
+.kp-wheel i {
+  flex: 1;
+}
+
+.kp-under {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 6px;
+}
+
+/* The hero iPhone stands on the page itself, not in a card, so it gets the full width on a phone. */
+.kp-hero-device {
+  margin-top: 32px;
+}
+
+.kp-grid3,
+.kp-bento,
+.kp-plans {
+  display: grid;
+  gap: 12px;
+}
+
+/* The steps are an ordered list; the colored chips carry the numbers. */
+.kp-grid3 {
+  list-style: none;
+}
+
+.kp-step p,
+.kp-feat p,
+.kp-proi p {
+  color: var(--soft);
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.kp-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #000;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+
+.kp-feat h3::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  margin-right: 9px;
+  vertical-align: 2px;
+}
+
+.kp-feat-shot {
+  margin-bottom: 16px;
+}
+
+/* Keepers Pro: the one card with the whole wheel around it. */
+.kp-pro {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from 210deg, #f2605a, #ffa63c, #f7d843, #9fd447, #33bf8e, #4f95e0, #7e6cc6, #d3588d, #f2605a)
+      border-box;
+  padding: 28px 16px;
+}
+
+.kp-tag {
+  display: block;
+  width: max-content;
+  margin: 0 auto 14px;
+  background: var(--c);
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.kp-pro h2::before,
+.kp-last h2::before {
+  display: none;
+}
+
+.kp-lede {
+  text-align: center;
+  color: var(--soft);
+  margin: -12px auto 24px;
+  max-width: 34em;
+}
+
+.kp-progrid {
+  display: grid;
+  gap: 20px;
+}
+
+.kp-proi + .kp-proi {
+  margin-top: 16px;
+}
+
+.kp-pro-sm {
+  margin-top: 12px;
+}
+
+.kp-pro-price {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  font-weight: 600;
+}
+
+.kp-ipad {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.kp-ipad h2 {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.kp-ipad h2::before {
+  margin-left: 0;
+}
+
+.kp-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Free and Pro */
+
+.kp-cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.kp-cmp th,
+.kp-cmp td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kp-cmp tr:last-child th,
+.kp-cmp tr:last-child td {
+  border-bottom: 0;
+}
+
+.kp-cmp thead th {
+  font-size: 17px;
+}
+
+.kp-cmp tbody th {
+  font-weight: 400;
+  padding-left: 0;
+}
+
+.kp-cmp td,
+.kp-cmp thead th {
+  width: 24%;
+}
+
+.kp-no {
+  color: var(--soft);
+}
+
+.kp-plans {
+  margin-top: 12px;
+}
+
+.kp-plan {
+  padding: 18px;
+}
+
+.kp .kp-plan h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.kp-price {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kp-price span {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+
+.kp-small {
+  font-size: 13px;
+  color: var(--soft);
+  text-align: center;
+  max-width: 60ch;
+  margin: 18px auto 0;
+}
+
+.kp-priv {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.kp-priv p + p {
+  margin-top: 12px;
+}
+
+/* Questions */
+
+.kp-faq details {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0 16px;
+  margin-top: 8px;
+}
+
+.kp-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 16px 28px 16px 0;
+  list-style: none;
+  position: relative;
+}
+
+.kp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.kp-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 13px;
+  color: var(--blue);
+  font-weight: 400;
+  font-size: 20px;
+}
+
+.kp-faq details[open] summary::after {
+  content: "–";
+}
+
+.kp-faq details p {
+  color: var(--soft);
+  padding: 0 0 18px;
+  max-width: 62ch;
+}
+
+.kp-last {
+  text-align: center;
+  padding: 56px 0 64px;
+}
+
+.kp-last .kp-icon {
+  margin: 0 auto 20px;
+}
+
+.kp-footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 56px;
+  font-size: 14px;
+  color: var(--soft);
+  text-align: center;
+}
+
+.kp-footer p + p {
+  margin-top: 8px;
+}
+
+.kp-tm {
+  font-size: 12px;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Clips: a still until the visitor's device plays it, with a pause button on top. */
+
+.kp-media {
+  position: relative;
+}
+
+.kp-clip-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(24, 25, 28, 0.9);
+  color: var(--blue);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Privacy and support */
+
+.kp-prose {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 20px 64px;
+}
+
+.kp-prose h1 {
+  font-size: clamp(32px, 6vw, 48px);
+}
+
+.kp-prose h2 {
+  text-align: left;
+  font-size: 24px;
+  margin: 36px 0 10px;
+}
+
+.kp-prose h2::before {
+  display: none;
+}
+
+.kp-prose h3 {
+  margin-top: 24px;
+}
+
+.kp-prose p,
+.kp-prose ul {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.kp-prose ul {
+  padding-left: 22px;
+}
+
+.kp-prose li + li {
+  margin-top: 6px;
+}
+
+.kp-prose strong {
+  color: #fff;
+}
+
+.kp-draft {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 760px) {
+  .kp section {
+    padding: 52px 0;
+  }
+
+  .kp-card {
+    padding: 22px;
+  }
+
+
+  .kp-grid3,
+  .kp-plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kp-bento {
+    grid-template-columns: 1.7fr 1fr;
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .kp-feat-big {
+    grid-row: 1 / 4;
+  }
+
+  .kp-pro {
+    padding: 40px 32px;
+  }
+
+  .kp-progrid {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 32px;
+  }
+
+  .kp-pro-sm {
+    width: 62%;
+  }
+
+  .kp-ipad {
+    grid-template-columns: 1fr 1.5fr;
+    padding: 32px;
+  }
+
+  .kp-cmp {
+    font-size: 17px;
+  }
+}

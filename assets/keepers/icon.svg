@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Keepers icon B: Two Photos</title>
+  <!-- B "Two Photos": two white-bordered prints, crossed, make the heart; the pinwheel runs across both.
+       Every outside corner has the same rounding (80); the photo inside is inset 34, so its corners are 46. -->
+  <rect width="1024" height="1024" fill="#18191C"/>
+  <clipPath id="back"><rect x="34" y="-584" width="320" height="550" rx="46" transform="translate(512 868) rotate(-45)"/></clipPath>
+  <clipPath id="front"><rect x="-354" y="-584" width="320" height="550" rx="46" transform="translate(512 868) rotate(45)"/></clipPath>
+  <!-- back print -->
+  <rect x="0" y="-618" width="388" height="618" rx="80" transform="translate(512 868) rotate(-45)" fill="#D9DDE4"/>
+  <g clip-path="url(#back)">
+    <path fill="#FFA63C" d="M512 593.6 L158.9 -234.2 L865.1 -234.2 Z"/>
+    <path fill="#F7D843" d="M512 593.6 L847.7 -241.4 L1347.1 258 Z"/>
+    <path fill="#9FD447" d="M512 593.6 L1339.8 240.5 L1339.8 946.7 Z"/>
+    <path fill="#33BF8E" d="M512 593.6 L1347.1 929.3 L847.7 1428.7 Z"/>
+    <path fill="#4F95E0" d="M512 593.6 L865.1 1421.5 L158.9 1421.5 Z"/>
+    <path fill="#7E6CC6" d="M512 593.6 L176.3 1428.7 L-323.1 929.3 Z"/>
+    <path fill="#D3588D" d="M512 593.6 L-315.8 946.7 L-315.8 240.5 Z"/>
+    <path fill="#F2605A" d="M512 593.6 L-323.1 258 L176.3 -241.4 Z"/>
+  </g>
+  <!-- front print, with a dark keyline to lift it off the back one -->
+  <rect x="-388" y="-618" width="388" height="618" rx="80" transform="translate(512 868) rotate(45)" fill="#FFFFFF" stroke="#18191C" stroke-width="40" paint-order="stroke" stroke-linejoin="round"/>
+  <g clip-path="url(#front)">
+    <path fill="#FFA63C" d="M512 593.6 L158.9 -234.2 L865.1 -234.2 Z"/>
+    <path fill="#F7D843" d="M512 593.6 L847.7 -241.4 L1347.1 258 Z"/>
+    <path fill="#9FD447" d="M512 593.6 L1339.8 240.5 L1339.8 946.7 Z"/>
+    <path fill="#33BF8E" d="M512 593.6 L1347.1 929.3 L847.7 1428.7 Z"/>
+    <path fill="#4F95E0" d="M512 593.6 L865.1 1421.5 L158.9 1421.5 Z"/>
+    <path fill="#7E6CC6" d="M512 593.6 L176.3 1428.7 L-323.1 929.3 Z"/>
+    <path fill="#D3588D" d="M512 593.6 L-315.8 946.7 L-315.8 240.5 Z"/>
+    <path fill="#F2605A" d="M512 593.6 L-323.1 258 L176.3 -241.4 Z"/>
+  </g>
+</svg>
