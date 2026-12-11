@@ -510,6 +510,22 @@ body:has(> .kp) {
   object-fit: cover;
 }
 
+/* The recording stays hidden until it is actually playing, then fades in over the still. */
+.kp-clip-screen video {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.kp-clip-screen video.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-clip-screen video {
+    transition: none;
+  }
+}
+
 .kp-clip-bezel {
   position: absolute;
   inset: 0;

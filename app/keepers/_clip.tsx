@@ -8,9 +8,9 @@ type Img = { src: string; width: number; height: number };
  * A short, silent screen recording playing on the screen of a still iPhone. The device itself is
  * Apple's bezel artwork and never moves: the recording sits underneath it, in the screen's place.
  *
- * It shows the recording's first frame until it plays, and plays only while it is on screen. The
+ * It shows a still until it plays, then the recording fades in over it, and plays only while it is on screen. The
  * visitor can pause it, and it stays paused. Under Reduce Motion or Data Saver it never starts by
- * itself: the first frame and a Play button are all there is. The button sits below the device,
+ * itself: the still and a Play button are all there is. The button sits below the device,
  * because nothing may be placed over it.
  */
 export default function Clip({
@@ -21,6 +21,7 @@ export default function Clip({
   bezelSm,
   sizes,
   eager = false,
+  hold = 0,
   alt,
 }: {
   src: string;
@@ -30,11 +31,14 @@ export default function Clip({
   bezelSm: Img;
   sizes: string;
   eager?: boolean;
+  /** Milliseconds to stay on the still before the first play, for a still worth reading. */
+  hold?: number;
   alt: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const video = ref.current!;
@@ -43,16 +47,27 @@ export default function Clip({
       held.current = true;
       return;
     }
+    let waited = hold === 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const play = () => {
+      waited = true;
+      if (!held.current) video.play().catch(() => {});
+    };
     const watcher = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !held.current) video.play().catch(() => {});
-        else video.pause();
+        clearTimeout(timer);
+        if (!entry.isIntersecting) video.pause();
+        else if (waited) play();
+        else timer = setTimeout(play, hold);
       },
       { threshold: 0.5 },
     );
     watcher.observe(video);
-    return () => watcher.disconnect();
-  }, []);
+    return () => {
+      clearTimeout(timer);
+      watcher.disconnect();
+    };
+  }, [hold]);
 
   const toggle = () => {
     const video = ref.current!;
@@ -89,6 +104,8 @@ export default function Clip({
             playsInline
             preload="none"
             aria-label={alt}
+            className={started ? "is-on" : undefined}
+            onPlaying={() => setStarted(true)}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
           />

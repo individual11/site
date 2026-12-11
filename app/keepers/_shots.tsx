@@ -17,8 +17,8 @@ import ipad from "@/assets/keepers/ipad-compare-framed-1600.webp";
 import ipadSm from "@/assets/keepers/ipad-compare-framed-800.webp";
 import bezel from "@/assets/keepers/iphone-bezel-1600.webp";
 import bezelSm from "@/assets/keepers/iphone-bezel-800.webp";
-import clipCompare from "@/assets/keepers/clip-compare-1520.webp";
-import clipCompareSm from "@/assets/keepers/clip-compare-760.webp";
+import clipHero from "@/assets/keepers/clip-hero-1520.webp";
+import clipHeroSm from "@/assets/keepers/clip-hero-760.webp";
 import clipZoom from "@/assets/keepers/clip-zoom-1520.webp";
 import clipZoomSm from "@/assets/keepers/clip-zoom-760.webp";
 import clipSimilar from "@/assets/keepers/clip-similar-1520.webp";
@@ -77,19 +77,21 @@ const SHOTS = {
 
 export type ShotName = keyof typeof SHOTS;
 
-type ClipEntry = { src: string; poster: StaticImageData; posterSm: StaticImageData; alt: string };
+type ClipEntry = { src: string; poster: StaticImageData; posterSm: StaticImageData; hold?: number; alt: string };
 
 /**
  * Screen recordings that play in place of a still, on the screen of the same iPhone. The files are in
  * public/keepers/ (H.264, 1748 x 804, no sound, each ending where it begins so the loop is clean), and
- * the poster is the recording's first frame, bare: the bezel is laid over it in the page. The iPhone
+ * the poster is a bare screenshot, usually the recording's first frame: the bezel is laid over it in the page. The iPhone
  * bezel only fits a 2622 x 1206 recording. Remove an entry to go back to the still.
  */
 const CLIPS: Partial<Record<ShotName, ClipEntry>> = {
   compare: {
     src: "/keepers/keepers-compare.mp4",
-    poster: clipCompare,
-    posterSm: clipCompareSm,
+    // The hero opens on the blurry-versus-sharp screenshot, not the recording's first frame; the clip fades in over it.
+    poster: clipHero,
+    posterSm: clipHeroSm,
+    hold: 1500,
     alt: "A screen recording of Keepers on iPhone. A photo of a running dog is dragged across to keep it, another is flicked off the edge, tinted red, and then Undo brings them back.",
   },
   zoom: {
@@ -124,6 +126,7 @@ export function Shot({ name, sizes, eager = false }: { name: ShotName; sizes: st
         bezelSm={pick(bezelSm)}
         sizes={sizes}
         eager={eager}
+        hold={clip.hold}
         alt={clip.alt}
       />
     );
