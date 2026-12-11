@@ -278,24 +278,24 @@ body:has(> .shy) {
 
 /*
  * Selected text looks blurred, like a find being covered. ::selection can't take a filter, so the text goes
- * nearly transparent and a soft shadow in the text colour stands in for it. The text keeps a little colour so
- * it stays legible in a browser that ignores text-shadow here. Form fields keep the normal highlight.
+ * nearly transparent and a soft shadow in the text colour stands in for it (two layers, sized in em so headlines
+ * blur as much as body text). The text keeps a trace of colour for a browser that ignores text-shadow here. Form fields keep the normal highlight.
  */
 .shy :not(input, textarea)::selection {
-  color: color-mix(in srgb, var(--ink) 18%, transparent);
+  color: color-mix(in srgb, var(--ink) 8%, transparent);
   background: color-mix(in srgb, var(--shy) 16%, transparent);
-  text-shadow: 0 0 7px var(--ink);
+  text-shadow: 0 0 0.6em var(--ink), 0 0 0.6em var(--ink);
 }
 
 .shy :is(.band, .price, .keybar) :not(input, textarea)::selection {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.08);
   background: rgba(23, 18, 43, 0.25);
-  text-shadow: 0 0 7px #fff;
+  text-shadow: 0 0 0.6em #fff, 0 0 0.6em #fff;
 }
 
 .shy .term ::selection {
-  color: rgba(155, 232, 184, 0.2);
-  text-shadow: 0 0 7px #9be8b8;
+  color: rgba(155, 232, 184, 0.08);
+  text-shadow: 0 0 0.6em #9be8b8, 0 0 0.6em #9be8b8;
 }
 
 /* Selection styles inherit, so fields are reset explicitly. */
