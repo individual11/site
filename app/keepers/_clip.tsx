@@ -31,7 +31,7 @@ export default function Clip({
   bezelSm: Img;
   sizes: string;
   eager?: boolean;
-  /** Milliseconds to stay on the still before the first play, for a still worth reading. */
+  /** Milliseconds to stay on the still before the first play, so the still is seen first. */
   hold?: number;
   alt: string;
 }) {
