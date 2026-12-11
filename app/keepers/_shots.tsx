@@ -86,7 +86,7 @@ type ClipEntry = { src: string; poster: StaticImageData; posterSm: StaticImageDa
  * bezel only fits a 2622 x 1206 recording. Remove an entry to go back to the still.
  */
 const CLIPS: Partial<Record<ShotName, ClipEntry>> = {
-  flick: {
+  compare: {
     src: "/keepers/keepers-compare.mp4",
     poster: clipCompare,
     posterSm: clipCompareSm,
@@ -123,6 +123,7 @@ export function Shot({ name, sizes, eager = false }: { name: ShotName; sizes: st
         bezel={pick(bezel)}
         bezelSm={pick(bezelSm)}
         sizes={sizes}
+        eager={eager}
         alt={clip.alt}
       />
     );

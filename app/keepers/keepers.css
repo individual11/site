@@ -534,14 +534,6 @@ body:has(> .kp) {
   cursor: pointer;
 }
 
-/* In the steps it shares the number's row, so the three cards stay level. */
-.kp-step .kp-clip-btn {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: 12px;
-}
-
 /* Privacy and support */
 
 .kp-prose {

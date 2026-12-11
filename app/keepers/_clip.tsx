@@ -20,6 +20,7 @@ export default function Clip({
   bezel,
   bezelSm,
   sizes,
+  eager = false,
   alt,
 }: {
   src: string;
@@ -28,6 +29,7 @@ export default function Clip({
   bezel: Img;
   bezelSm: Img;
   sizes: string;
+  eager?: boolean;
   alt: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -74,7 +76,8 @@ export default function Clip({
             sizes={sizes}
             width={poster.width}
             height={poster.height}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             alt=""
           />
@@ -98,7 +101,7 @@ export default function Clip({
           sizes={sizes}
           width={bezel.width}
           height={bezel.height}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           decoding="async"
           alt=""
         />
