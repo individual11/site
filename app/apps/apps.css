@@ -1,0 +1,456 @@
+/*
+  /apps: an icon lineup on top, then one "room" per app in that app's own colours.
+  Everything is scoped under .ap and prefixed ap-, because globals.css owns names like .btn and .stage.
+*/
+
+.ap {
+  --ap-lineup-h: 138px;
+  --ap-gut: clamp(16px, 4vw, 48px);
+  min-height: 100svh;
+  background: #0a0a0a;
+  color: var(--ap-ink);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ap a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- each app's colours: --ap-bg may be a gradient, --ap-flat is its nearest single colour ---------- */
+.ap-t-chess-clock {
+  --ap-bg: linear-gradient(115deg, #212e3d 0 54%, #f2f2f2 54% 100%);
+  --ap-flat: #212e3d;
+  --ap-ink: #f2f2f2;
+  --ap-btn: #f2f2f2;
+  --ap-btn-ink: #212e3d;
+}
+
+.ap-t-keepers {
+  --ap-bg: #000;
+  --ap-flat: #000;
+  --ap-ink: #fff;
+  --ap-btn: #fff;
+  --ap-btn-ink: #000;
+}
+
+.ap-t-headwaiter {
+  --ap-bg: #e6edfa;
+  --ap-flat: #e6edfa;
+  --ap-ink: #0b1738;
+  --ap-btn: #0f4dd1;
+  --ap-btn-ink: #fff;
+}
+
+.ap-t-shyshot {
+  --ap-bg: linear-gradient(135deg, #7c4dff, #5326e0);
+  --ap-flat: #6c3ef2;
+  --ap-ink: #fff;
+  --ap-btn: #fff;
+  --ap-btn-ink: #5326e0;
+}
+
+/* ---------- heading and lineup: both wear the current room's colours ---------- */
+.ap-head,
+.ap-lineup {
+  background: var(--ap-flat);
+  color: var(--ap-ink);
+  transition:
+    background-color 260ms ease-out,
+    color 260ms ease-out;
+}
+
+.ap-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 18px var(--ap-gut) 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ap-head h1 {
+  font: inherit;
+  opacity: 0.72;
+  text-align: center;
+}
+
+.ap-home {
+  justify-self: start;
+  opacity: 0.72;
+}
+
+.ap-home:hover {
+  opacity: 1;
+}
+
+.ap-lineup {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--ap-lineup-h);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(6px, 3vw, 40px);
+  padding: 14px var(--ap-gut) 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.ap-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: clamp(64px, 16vw, 160px);
+  border-radius: 14px;
+  text-align: center;
+  opacity: 0.5;
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+/* the hairline between the iPhone pair and the Mac pair */
+.ap-pick-gap {
+  margin-left: clamp(6px, 3vw, 40px);
+}
+
+.ap-pick-gap::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(6px, 3vw, 40px) * -1);
+  top: 4px;
+  height: 60px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+/* One line at every width, so a long name never pushes its platform label below the others. */
+.ap-pick b {
+  font-size: clamp(0.74rem, 1.45vw, 0.92rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.ap-pick small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.ap-pick:hover,
+.ap-pick[aria-current] {
+  opacity: 1;
+}
+
+.ap-pick[aria-current] small {
+  background: var(--ap-ink);
+  color: var(--ap-flat);
+  border-color: var(--ap-ink);
+}
+
+.ap-pick:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  opacity: 1;
+}
+
+/* icons: iPhone art is a full square and gets the mask; Mac art has its own shape and margin */
+.ap-ic {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 22.5%;
+  overflow: hidden;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+.ap-ic img {
+  width: 100%;
+  height: 100%;
+}
+
+.ap-ic-mac {
+  overflow: visible;
+  box-shadow: none;
+}
+
+.ap-ic-mac img {
+  transform: scale(1.243);
+}
+
+/* ---------- rooms ---------- */
+.ap-room {
+  position: relative;
+  overflow: hidden;
+  background: var(--ap-bg);
+  color: var(--ap-ink);
+  scroll-margin-top: var(--ap-lineup-h);
+}
+
+.ap-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: calc(100svh - var(--ap-lineup-h));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(40px, 6vw, 80px) var(--ap-gut);
+}
+
+.ap-flip .ap-txt {
+  order: 2;
+}
+
+.ap-room h2 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ap-room h2 span {
+  opacity: 0.72;
+}
+
+.ap-line {
+  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 10px 0 26px;
+  text-wrap: balance;
+}
+
+.ap-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.ap .ap-btn {
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.7em 1.2em;
+  border-radius: 999px;
+  background: var(--ap-btn);
+  color: var(--ap-btn-ink);
+}
+
+.ap-btn:hover {
+  filter: brightness(1.08);
+}
+
+.ap-btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ap-state {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* no page to send people to yet, so the status stands where the button would */
+.ap-soon {
+  opacity: 1;
+  font-weight: 600;
+  padding: 0.7em 1.2em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.ap-pic {
+  justify-self: center;
+}
+
+/* Modern Chess Clock: the icon's two halves */
+.ap-room.ap-t-chess-clock .ap-pic img {
+  width: min(280px, 60vw);
+  border-radius: 34px;
+  border: 8px solid #212e3d;
+  box-shadow: 0 30px 60px -24px rgba(33, 46, 61, 0.6);
+}
+
+/* Keepers: black, like the app */
+.ap-room.ap-t-keepers .ap-pic img {
+  width: min(640px, 100%);
+}
+
+/* Headwaiter: the wall, the menu bar, and the popover hanging from it */
+.ap-menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 var(--ap-gut);
+  font-size: 13px;
+  font-weight: 600;
+  color: #14171f;
+  background: rgba(244, 248, 255, 0.94);
+  border-bottom: 1px solid rgba(10, 25, 60, 0.12);
+}
+
+.ap-tie {
+  background: rgba(15, 30, 70, 0.13);
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+
+.ap-room.ap-t-headwaiter .ap-pic img {
+  width: min(360px, 78vw);
+  border-radius: 14px;
+  box-shadow:
+    0 2px 6px rgba(13, 35, 90, 0.1),
+    0 28px 60px -20px rgba(13, 35, 90, 0.38);
+}
+
+/* Shyshot: purple, with the app's crop marks around the picture */
+.ap-crop {
+  position: relative;
+  padding: 14px;
+}
+
+.ap-crop::before,
+.ap-crop::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 4px solid #fff;
+}
+
+.ap-crop::before {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.ap-crop::after {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.ap-room.ap-t-shyshot .ap-pic img {
+  width: min(640px, 100%);
+  border-radius: 10px;
+}
+
+/* ---------- footer ---------- */
+.ap-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 24px var(--ap-gut) 32px;
+  background: #0a0a0a;
+  color: rgba(242, 239, 230, 0.62);
+  font-size: 0.85rem;
+}
+
+.ap-foot a:hover {
+  color: #f2efe6;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  .ap {
+    --ap-lineup-h: 86px;
+  }
+
+  .ap-head {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 4px;
+    padding-top: 14px;
+  }
+
+  .ap-home {
+    justify-self: center;
+  }
+
+  .ap-lineup {
+    padding-top: 10px;
+  }
+
+  .ap-ic {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ap-pick b,
+  .ap-pick small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ap-pick[aria-current]::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .ap-pick-gap::before {
+    height: 48px;
+  }
+
+  .ap-in {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .ap-flip .ap-txt {
+    order: 0;
+  }
+
+  .ap-room.ap-t-chess-clock {
+    --ap-bg: linear-gradient(172deg, #212e3d 0 50%, #f2f2f2 50% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.ap) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-head,
+  .ap-lineup,
+  .ap-pick {
+    transition: none;
+  }
+}
