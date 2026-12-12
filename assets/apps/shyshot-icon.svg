@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Shyshot app icon. Drawn on a 100-unit grid, placed in Apple's 824 px icon body. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A98BFF"/>
+      <stop offset="1" stop-color="#5326E0"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9E0FF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(100 100) scale(8.24)">
+    <rect width="100" height="100" rx="22.45" fill="url(#bg)"/>
+    <path d="M35 28H59L69 38V78H35Z" fill="#1E085A" fill-opacity="0.3"/>
+    <path d="M20 27V16H31M69 16H80V27M80 73V84H69M31 84H20V73" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 25H57L67 35V75H33Z" fill="url(#page)"/>
+    <path d="M57 25V35H67Z" fill="#B9A3FF"/>
+    <rect x="39" y="40.5" width="22" height="4" rx="2" fill="#C7B4FF"/>
+    <rect x="38" y="49" width="24" height="7" rx="1.5" fill="#17122B" transform="rotate(-4 50 52.5)"/>
+    <rect x="39" y="60.5" width="14" height="4" rx="2" fill="#C7B4FF"/>
+  </g>
+</svg>

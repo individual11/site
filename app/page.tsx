@@ -25,6 +25,9 @@ export default function Home() {
           <Link className="btn" href="/work">
             Work <span aria-hidden="true">→</span>
           </Link>
+          <Link className="btn" href="/apps">
+            Apps <span aria-hidden="true">→</span>
+          </Link>
           <a className="btn" href={LINKS.linkedin} target="_blank" rel="me noopener">
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
