@@ -69,7 +69,7 @@ const FEATURES: [string, string][] = [
 const PRO: [string, string][] = [
   [
     "Similar Shots",
-    "Keepers looks through your photos and groups the ones that are nearly the same. Open a set and start comparing.",
+    "Keepers looks through your photos and groups the ones that are nearly the same. Open a set and start comparing. Everyone sees the sets Keepers found and can finish three of them for free. Pro opens the rest.",
   ],
   [
     "Suggest the Best Shot",
@@ -83,14 +83,15 @@ const PRO: [string, string][] = [
   ["App icons", "Six more icons for your Home Screen."],
 ];
 
-// Finding similar photos is Pro. Everything about choosing, comparing and deleting is free.
+// Finding similar photos is Pro, apart from three sets everyone can try for free.
+// Everything about choosing, comparing and deleting is free.
 const COMPARE: [string, string, string][] = [
   ["Choose from All Photos and Albums", "Included", "Included"],
   ["Compare side by side, with matching zoom", "Included", "Included"],
   ["Undo, favorites and bursts", "Included", "Included"],
   ["Delete as many photos as you like", "Included", "Included"],
-  ["Similar Shots", "Not included", "Included"],
-  ["Suggest the Best Shot", "Not included", "Included"],
+  ["Similar Shots", "3 sets", "Every set"],
+  ["Suggest the Best Shot", "In your 3 free sets", "Included"],
   ["Overnight scanning", "Not included", "Included"],
   ["Apple TV View", "Not included", "Included"],
   ["App icons", "1", "All 7"],
@@ -98,7 +99,7 @@ const COMPARE: [string, string, string][] = [
 
 // Prices always carry "per year" or "one time", and the yearly one says it renews.
 const PLANS: [string, string, string, string][] = [
-  ["Free", "$0", "", "All the comparing, with no limits."],
+  ["Free", "$0", "", "All the comparing, with no limits. Plus three Similar Shots sets to try."],
   ["Pro, yearly", "$4.99", "per year", "Renews each year until you cancel."],
   ["Pro, for life", "$9.99", "one time", "Pay once. No renewals."],
 ];
@@ -106,7 +107,7 @@ const PLANS: [string, string, string, string][] = [
 const QUESTIONS: [string, string][] = [
   [
     "Is Keepers really free?",
-    "Yes. You can choose photos, compare them and delete as many as you like for free. Keepers Pro is optional and adds the searching.",
+    "Yes. You can choose photos, compare them and delete as many as you like for free. Keepers also finds similar photos for you, and you can finish three of those sets for free. Keepers Pro is optional and opens the rest.",
   ],
   [
     "Does Keepers upload my photos?",
@@ -137,6 +138,16 @@ const QUESTIONS: [string, string][] = [
   [
     "How do I cancel?",
     "In the Settings app, tap your name, then Subscriptions. The lifetime version never renews, so there’s nothing to cancel.",
+  ],
+  ["I bought Pro. How do I get it on a new device?", "Open Settings in Keepers and tap Restore Purchases."],
+  [
+    "What happens if my year of Pro ends?",
+    "The Pro features lock again. Your photos aren’t touched, and comparing stays free.",
+  ],
+  ["Do I get three more free sets if I reinstall?", "No. The three sets are counted once per device."],
+  [
+    "I bought Keepers in 2015. Do I get Pro?",
+    "This is a brand new app, so Pro is a separate purchase. Comparing photos the way you used to is free.",
   ],
   [
     "What do I need to run it?",
@@ -231,7 +242,7 @@ export default function Keepers() {
             <div className="kp-card kp-pro">
               <span className="kp-tag">Keepers Pro</span>
               <h2 id="pro">Let Keepers find them for you</h2>
-              <p className="kp-lede">Comparing is free. Pro does the searching.</p>
+              <p className="kp-lede">Comparing is free. Pro does the searching. Try it on three sets, free.</p>
               <div className="kp-progrid">
                 <div>
                   <Shot name="similar" sizes={WIDE} />
