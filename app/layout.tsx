@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { Suspense } from "react";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import "./globals.css";
 
@@ -40,7 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body>
         {children}
-        <Analytics />
+        {/* Reads the pathname, which is unknown while prerendering routes with dynamic params. */}
+        <Suspense>
+          <SiteAnalytics />
+        </Suspense>
       </body>
     </html>
   );
