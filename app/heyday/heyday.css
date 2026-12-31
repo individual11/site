@@ -1,0 +1,705 @@
+/*
+ * Heyday pages (/heyday). A dark room with warm prints on the table. The hero is the app icon at full
+ * size: a pile of prints whose corners make a sun, with the look switcher as its picture. Everything
+ * else stays quiet so the photos carry the color. Dark only. Scoped under .hd.
+ */
+
+html:has(.hd) {
+  color-scheme: dark;
+  background: #17130f;
+}
+
+body:has(> .hd) {
+  background: #17130f;
+}
+
+.hd {
+  --ink: #17130f;
+  --raised: #241d17;
+  --cream: #fbf0dc;
+  --soft: #c9bda9;
+  --amber: #f3b562;
+  --orange: #de6231;
+  --brick: #a63a2b;
+  --rule: rgba(251, 240, 220, 0.16);
+  --display: var(--hd-display), system-ui, sans-serif;
+
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--cream);
+  font: 18px/1.55 var(--hd-text), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.hd img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.hd a {
+  color: var(--amber);
+  text-underline-offset: 4px;
+}
+
+.hd :focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hd-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+
+.hd-soft {
+  color: var(--soft);
+}
+
+.hd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hd h1,
+.hd h2,
+.hd h3 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+.hd h1 {
+  font-size: clamp(42px, 6.6vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+}
+
+.hd h2 {
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.05;
+}
+
+.hd h2 + p {
+  margin-top: 18px;
+}
+
+.hd p + p {
+  margin-top: 14px;
+}
+
+.hd section {
+  padding: clamp(48px, 7vw, 96px) 0;
+}
+
+/* Header */
+
+.hd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+/* The artwork has its own margin, so pull it back to the page edge. */
+.hd-brand {
+  margin-left: -4px;
+}
+
+.hd a.hd-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hd p.hd-soon {
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.hd-soon + .hd-soft {
+  margin-top: 2px;
+}
+
+/* Hero */
+
+.hd .hd-hero {
+  padding: 12px 0 clamp(48px, 7vw, 96px);
+}
+
+.hd-hero .hd-wrap {
+  display: grid;
+  gap: 24px;
+}
+
+.hd-lede {
+  font-size: clamp(19px, 1.7vw, 22px);
+  max-width: 27em;
+}
+
+.hd-stage {
+  min-width: 0;
+}
+
+/* The icon's pile. --w is the width of one print; the turned corners reach 21% past it on every side. */
+.hd-sun {
+  --w: min(66vw, 340px);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1;
+  margin: calc(var(--w) * 0.2) auto calc(var(--w) * 0.26);
+}
+
+.hd-sun > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 3%;
+}
+
+.hd-sun > i:nth-child(1) {
+  background: var(--brick);
+  rotate: -67.5deg;
+}
+
+.hd-sun > i:nth-child(2) {
+  background: var(--orange);
+  rotate: -45deg;
+}
+
+.hd-sun > i:nth-child(3) {
+  background: var(--amber);
+  rotate: -22.5deg;
+}
+
+.hd-print {
+  background: var(--cream);
+  padding: 6.5%;
+}
+
+.hd-photo {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.hd-photo picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hd-photo picture.is-under {
+  opacity: 1;
+}
+
+.hd-photo picture.is-on {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hd .hd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Low enough to keep the date stamp on Home Video '94. */
+  object-position: 50% 100%;
+}
+
+.hd-names {
+  position: relative;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hd-names label {
+  position: relative;
+  cursor: pointer;
+}
+
+.hd-names input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hd-names span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--raised);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hd-names input:checked + span {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.hd-names input:focus-visible + span {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .hd-names input:not(:checked):hover + span {
+    background: #382d23;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hd-photo picture.is-on {
+    transition: opacity 0.6s ease;
+  }
+
+  /* The one movement on load: a square pile of prints turns into the sun. */
+  .hd-sun > i {
+    animation: hd-fan 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards 0.15s;
+  }
+
+  @keyframes hd-fan {
+    from {
+      rotate: 0deg;
+    }
+  }
+}
+
+/* Text beside a phone */
+
+.hd-split {
+  display: grid;
+  gap: 36px;
+}
+
+.hd-split p,
+.hd h2 + p:not(.hd-soon) {
+  max-width: 32em;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.hd-phone {
+  width: 270px;
+  margin: 0 auto;
+}
+
+.hd-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hd-phones .hd-phone {
+  width: min(270px, calc(50% - 7px));
+  margin: 0;
+}
+
+/* The 28 looks. All at one height; on wide screens each group fills the row, whatever its number (--n). */
+
+.hd-group {
+  margin-top: 40px;
+}
+
+.hd h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hd-group ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+
+.hd-group li {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.hd .hd-group img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: 50% 82%;
+  margin-bottom: 10px;
+}
+
+.hd .hd-group img.is-stamped {
+  object-position: 50% 100%;
+}
+
+.hd-group strong,
+.hd-group span {
+  display: block;
+}
+
+.hd-group span {
+  color: var(--soft);
+}
+
+/* Before and after */
+
+.hd-pairs {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hd-pair {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hd-pair > div {
+  position: absolute;
+  inset: 0;
+}
+
+.hd-pair .hd-after {
+  clip-path: inset(0 0 0 var(--x));
+}
+
+.hd .hd-pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.hd-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hd-after .hd-label {
+  left: auto;
+  right: 12px;
+}
+
+.hd-pair input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hd-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--cream);
+  pointer-events: none;
+}
+
+.hd-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: var(--cream);
+}
+
+.hd-pair:has(input:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Privacy: the back of a print */
+
+.hd-card {
+  display: grid;
+  gap: 18px 48px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.hd .hd-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brick);
+  font-weight: 600;
+}
+
+.hd .hd-card :focus-visible {
+  outline-color: var(--brick);
+}
+
+/* Questions */
+
+.hd-questions {
+  display: grid;
+  gap: 24px 48px;
+}
+
+.hd details {
+  border-top: 1px solid var(--rule);
+}
+
+.hd details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.hd summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 60px;
+  padding: 12px 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hd summary::-webkit-details-marker {
+  display: none;
+}
+
+.hd summary::after {
+  content: "+";
+  font: 400 28px/1 var(--display);
+  color: var(--amber);
+}
+
+.hd details[open] summary::after {
+  content: "–";
+}
+
+.hd details p {
+  max-width: 38em;
+  padding: 0 40px 22px 0;
+  color: var(--soft);
+}
+
+/* Last call */
+
+.hd-last {
+  text-align: center;
+}
+
+.hd-last img {
+  margin: 0 auto 20px;
+}
+
+.hd-last h2 {
+  margin-bottom: 18px;
+}
+
+/* Footer */
+
+.hd-footer {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 48px;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.hd-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 12px;
+}
+
+.hd-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.hd-footer p + p {
+  margin-top: 4px;
+}
+
+.hd-footer p.hd-tm {
+  margin-top: 18px;
+  max-width: 48em;
+  font-size: 14px;
+}
+
+/* Privacy policy and support */
+
+.hd-prose {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.hd .hd-prose h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  margin-bottom: 24px;
+}
+
+.hd .hd-prose h2 {
+  font-size: 26px;
+  letter-spacing: -0.015em;
+  margin: 40px 0 10px;
+}
+
+.hd .hd-prose h2 + p {
+  margin-top: 0;
+  max-width: none;
+  color: inherit;
+}
+
+.hd-prose ul {
+  padding-left: 1.2em;
+}
+
+.hd-prose li + li {
+  margin-top: 8px;
+}
+
+.hd-prose p + ul,
+.hd-prose ul + p {
+  margin-top: 14px;
+}
+
+.hd-draft {
+  border: 2px solid var(--amber);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 640px) {
+  .hd-sun {
+    --w: 400px;
+  }
+
+  .hd-pairs {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .hd-pair {
+    grid-column: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hd-pair:nth-child(n + 4) {
+    grid-column: span 3;
+    aspect-ratio: 1;
+  }
+
+  .hd-group ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hd .hd-group img {
+    height: 230px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hd-hero .hd-wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 28px 40px;
+  }
+
+  .hd-hero h1 {
+    align-self: end;
+  }
+
+  .hd-stage {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .hd-sun {
+    --w: min(33vw, 440px, 56svh);
+  }
+
+  .hd-group ul {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+
+  .hd-split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .hd-split-two {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .hd-split-flip > :first-child {
+    order: 1;
+  }
+
+  .hd-phone {
+    width: 320px;
+  }
+
+  .hd-phones {
+    gap: 28px;
+  }
+
+  .hd-phones .hd-phone {
+    width: min(300px, calc(50% - 14px));
+  }
+
+  .hd-phones .hd-phone:last-child {
+    margin-top: 72px;
+  }
+
+  .hd-card,
+  .hd-questions {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}

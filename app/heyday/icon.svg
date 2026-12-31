@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="background">
+    <rect x="0" y="0" width="1024" height="1024" fill="#17130F"/>
+  </g>
+  <g id="print-1">
+    <rect x="222" y="222" width="580" height="580" rx="18" fill="#A63A2B" transform="rotate(-67.5 512 512)"/>
+  </g>
+  <g id="print-2">
+    <rect x="222" y="222" width="580" height="580" rx="18" fill="#DE6231" transform="rotate(-45 512 512)"/>
+  </g>
+  <g id="print-3">
+    <rect x="222" y="222" width="580" height="580" rx="18" fill="#F3B562" transform="rotate(-22.5 512 512)"/>
+  </g>
+  <g id="print-4">
+    <rect x="222" y="222" width="580" height="580" rx="18" fill="#FBF0DC"/>
+  </g>
+  <g id="picture">
+    <rect x="288" y="288" width="448" height="448" fill="#17130F"/>
+    <circle cx="512" cy="512" r="124" fill="#F3B562"/>
+  </g>
+</svg>
