@@ -19,7 +19,7 @@ export default function KeepersSupport() {
         <h1>Keepers Support</h1>
         <p>
           Need a hand? Email us at{" "}
-          {CONTACT_EMAIL.startsWith("[") ? CONTACT_EMAIL : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>} and
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and
           we’ll get back to you.
         </p>
 

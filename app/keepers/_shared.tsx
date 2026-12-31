@@ -13,9 +13,8 @@ export const APP_STORE_ID = "6839256324";
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 export const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
-// Still to come from the app's owner. Shown in square brackets until filled in.
 export const PUBLISHER = "David Vogeleer";
-export const CONTACT_EMAIL = "[CONTACT EMAIL]";
+export const CONTACT_EMAIL = "keepers@individual11.com";
 
 /** The app icon. Decorative wherever the word Keepers is beside it. */
 export function Icon({ size, alt = "" }: { size: number; alt?: string }) {

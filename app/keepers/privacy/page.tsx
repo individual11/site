@@ -5,8 +5,7 @@ const TITLE = "Keepers Privacy Policy";
 
 /**
  * The policy is a draft until the app's owner approves it. While false, the page says so and asks
- * search engines to stay away. To publish: set this to true, give EFFECTIVE a date, and fill in
- * PUBLISHER and CONTACT_EMAIL in _shared.tsx.
+ * search engines to stay away. To publish: set this to true and give EFFECTIVE a date.
  *
  * Don't strengthen the claims. "Your photos are never sent to us" is true; "nothing touches the
  * internet" is not, because Apple downloads photos kept in iCloud.
@@ -37,8 +36,8 @@ export default function KeepersPrivacy() {
         )}
         <p>Effective {EFFECTIVE}</p>
         <p>
-          Keepers is made by {PUBLISHER} (“we,” “us”). This policy covers the Keepers app for iPhone and iPad and this
-          website.
+          Keepers is made by {PUBLISHER} (“we,” “us”). This policy covers the Keepers app for iPhone and iPad and
+          its pages on this website.
         </p>
 
         <h2>The short version</h2>
@@ -89,12 +88,17 @@ export default function KeepersPrivacy() {
             A few numbers about photos it has checked, such as how sharp and how bright they are, and the text counts
             described above.
           </li>
-          <li>Your settings, when the last background scan ran, and how many suggested photos you kept.</li>
+          <li>
+            Your settings, when the last background scan ran and what it got through, and how many suggested photos you
+            kept or deleted.
+          </li>
+          <li>
+            Whether Keepers Pro is unlocked, and how many of your three free Similar Shots sets you’ve used.
+          </li>
         </ul>
         <p>
           It doesn’t save copies of your photos. None of this is sent to us. The information about your photos is left
-          out of device backups. Your settings, the scan record and the suggestion counts may be included in your own
-          iCloud or computer backup.
+          out of device backups. The rest may be included in your own iCloud or computer backup.
         </p>
 
         <h2>iCloud</h2>
@@ -110,7 +114,14 @@ export default function KeepersPrivacy() {
         <h2>Purchases</h2>
         <p>
           Apple handles purchases of Keepers Pro. We never see your name, payment details or Apple Account. The app
-          only learns from Apple whether Pro has been purchased. Apple gives us sales reports that don’t identify you.
+          checks with Apple, on your device, whether Pro has been purchased and whether it’s still active. Apple gives
+          us sales reports that don’t identify you.
+        </p>
+
+        <h2>Other apps</h2>
+        <p>
+          Other apps on your device can check whether Keepers is installed. We use this so our own apps can tell. They
+          can’t see your photos or anything Keepers has saved.
         </p>
 
         <h2>Information from Apple</h2>
@@ -132,7 +143,7 @@ export default function KeepersPrivacy() {
 
         <h2>This website</h2>
         <p>
-          This website doesn’t use cookies, analytics or tracking. Like any website, the company that hosts it, {HOST},
+          These Keepers pages don’t use cookies, analytics or tracking. Like any website, the company that hosts it, {HOST},
           may keep short-term logs that include IP addresses, to keep it running and secure.
         </p>
 
@@ -148,8 +159,9 @@ export default function KeepersPrivacy() {
             <strong>Stop sharing photos:</strong> open Settings, then Apps, Keepers, Photos, and choose None.
           </li>
           <li>
-            <strong>Remove what Keepers saved:</strong> delete the app. Copies of your settings may stay in your own
-            backups until those are replaced.
+            <strong>Remove what Keepers saved:</strong> delete the app. One number stays on your device: how many free
+            sets you’ve used, so that reinstalling doesn’t start the count over. Copies of your settings may stay in
+            your own backups until those are replaced.
           </li>
           <li>
             <strong>Get a photo back:</strong> look in Recently Deleted in the Photos app, for up to 30 days.
@@ -171,7 +183,7 @@ export default function KeepersPrivacy() {
         <h2>Contact</h2>
         <p>
           Questions? Email{" "}
-          {CONTACT_EMAIL.startsWith("[") ? CONTACT_EMAIL : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}.
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </main>
       <Footer />
